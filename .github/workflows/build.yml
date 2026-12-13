@@ -3,9 +3,11 @@ name: build
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "k8s/**"
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -27,3 +29,11 @@ jobs:
           tags: |
             ghcr.io/brackettz/weatherapi:latest
             ghcr.io/brackettz/weatherapi:${{ github.sha }}
+            
+      - name: Update image tag
+        run: |
+          sed -i "s|image: ghcr.io/brackettz/weatherapi:.*|image: ghcr.io/brackettz/weatherapi:${{ github.sha }}|" k8s/api.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "deploy ${{ github.sha }}"
+          git push
