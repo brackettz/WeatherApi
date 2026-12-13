@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/brackettz/weatherapi:latest
+          image: ghcr.io/brackettz/weatherapi:302feb314f56d4c688541fc6566dc3c2489f0791
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
